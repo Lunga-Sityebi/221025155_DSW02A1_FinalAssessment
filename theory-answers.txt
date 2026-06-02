@@ -1,0 +1,84 @@
+Student Number: 221025155
+Initials: L. Sityebi
+DSW02A1 Final Assessment
+
+QUESTION 1
+
+1.	Fault 1: 
+        •	 res.send(mockTickets)
+        •	mockTickets is not deined, so /mock/tickets will crash
+    Fault 2:
+        •	studentNumber: { type: Number, minlength: 9 }
+        •	studentNumber validation is incorrect, minlength does not work properly on ‘Number’. 
+            Student number should be a string
+    Fault 3:
+        •	email: { type: String, required: true }
+        •	email validation is weak, it only checks in email exists, 
+            but the rules say it must contain ‘@’ and ‘.’
+    Fault 4:
+        •	missing app.use(express.json())
+        •	the API should use JSON so we need it
+
+QUESTION 2
+
+2.	
+    Ticket	Validation	Insertion	Outcome
+    T101	Pass	    Success	    Inserted
+    T102	Fail	    Fail	    Rejected: Validation
+    T103	Fail	    Fail	    Rejected: Validation
+    T101	Fail	    Fail	    Rejected: Duplicate
+
+
+3.	JSON response:
+    {
+    "totalProcessed": 4,
+    "totalInserted": 1,
+    "totalRejected": 3,
+    "rejectedTicketIds": ["T102", "T103", "T101"],
+    "rejectedRecords": [
+        {
+        "ticketId": "T102",
+        "reason": "Rejected: Validation"
+        },
+        {
+        "ticketId": "T103",
+        "reason": "Rejected: Validation"
+        },
+        {
+        "ticketId": "T101",
+        "reason": "Rejected: Duplicate"
+        }
+    ]
+    }
+
+QUESTION 3
+5.	The update will fail because
+    •	issueCategory: ‘Printer’ is invalid. Allowed values are only ‘Network’, ‘Hardware’, ‘Software’, ‘Login’
+    •	priorityLevel: ‘Urgent’ is invalid. Allowed values are only ‘Low’, ‘Medium’, High’
+    •	description: ‘Help’ is invalid because it has fewer than 10 characters
+    •	studentNumber must be ignored because PUT is only allowed to update issueCategory, priorityLevel, and description
+
+QUESTION 4
+4.  
+    •	{ "mostCommonCategory": "Network" }
+    •	Reason being Nework appear 3 times while all other categories appear only once
+        Network = 3
+        Software = 2
+        Login = 1
+        Hardware = 1
+
+QUESTION 5
+1.	
+    {
+    "ticketId": "T104",
+    "studentNumber": "221025155",
+    "fullName": "Lunga Sityebi",
+    "email": "01lungasityebi@gmail.com",
+    "issueCategory": "Software",
+    "priorityLevel": "Medium",
+    "description": "155 Needs help installing software"
+    }
+
+4.	One limitation of using only Postman is that it tests requests manually, so it is easy to miss errors 
+    if many routes need to be tested repeatedly. One improvement is to add automated tests using Jest or Mocha 
+    so that all routes and validation rules can be tested automatically every time the API changes.
