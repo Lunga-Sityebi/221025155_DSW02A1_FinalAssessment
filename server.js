@@ -2,15 +2,11 @@ const express = require('express')
 const mongoose =require('mongoose')
 const app = express()
 
-/*
+
 mongoose.connect("mongodb://127.0.0.1:27017/helpdeskDB")
   .then(() => console.log("Connected to MongoDB"))
   .catch(err => console.log("MongoDB connection error:", err.message));
-*/
 
-mongoose.connect("mongodb+srv://lungasityebi:lungasityebi@cluster0.ychbseh.mongodb.net/?appName=Cluster0")
-  .then(() => console.log("Connected to MongoDB"))
-  .catch(err => console.log("MongoDB connection error:", err.message));
 
 app.use(express.json())
 app.use(express.urlencoded({extended: true}))
